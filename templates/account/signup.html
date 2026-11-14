@@ -1,0 +1,59 @@
+
+{% extends "base.html" %}
+
+{% block title %}Join Urban Store{% endblock %}
+
+{% block content %}
+
+<section class="account-page">
+    <div class="account-card">
+
+        <div class="text-center mb-4">
+            <h1>Join the Future.</h1>
+            <p class="text-secondary">
+                Create your account. Discover your style.
+            </p>
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="alert alert-danger">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            {% for field in form %}
+                <label class="fw-semibold">{{ field.label }}</label>
+                {{ field }}
+
+                {% for error in field.errors %}
+                    <small class="text-danger">{{ error }}</small>
+                {% endfor %}
+            {% endfor %}
+
+            <input type="hidden"
+                   name="next"
+                   value="{{ redirect_field_value|default:'' }}">
+
+            <button type="submit" class="btn btn-dark mt-3">
+                Create My Account →
+            </button>
+        </form>
+
+        <div class="text-center mt-4">
+            <p class="text-secondary">
+                Already a member?
+                <a href="{% url 'account_login' %}"
+                   class="fw-bold text-decoration-none"
+                   style="color:#8b5cf6;">
+                    Sign In
+                </a>
+            </p>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

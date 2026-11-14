@@ -1,0 +1,59 @@
+
+{% extends "base.html" %}
+
+{% block title %}Welcome Back | Urban Store{% endblock %}
+
+{% block content %}
+
+<section class="account-page">
+    <div class="account-card">
+
+        <div class="text-center mb-4">
+            <h1>Welcome Back.</h1>
+            <p class="text-secondary">
+                Your style journey continues here.
+            </p>
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="alert alert-danger">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            {% for field in form %}
+                <label class="fw-semibold">{{ field.label }}</label>
+                {{ field }}
+
+                {% for error in field.errors %}
+                    <small class="text-danger">{{ error }}</small>
+                {% endfor %}
+            {% endfor %}
+
+            <input type="hidden"
+                   name="next"
+                   value="{{ redirect_field_value|default:'' }}">
+
+            <button type="submit" class="btn btn-dark mt-3">
+                Sign In →
+            </button>
+        </form>
+
+        <div class="text-center mt-4">
+            <p class="text-secondary">
+                New to Urban Store?
+                <a href="{% url 'account_signup' %}"
+                   class="fw-bold text-decoration-none"
+                   style="color:#8b5cf6;">
+                    Create Account
+                </a>
+            </p>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

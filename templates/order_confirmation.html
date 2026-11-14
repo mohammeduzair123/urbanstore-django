@@ -1,0 +1,80 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="card shadow-sm border-0 p-5 text-center">
+
+        <div class="mb-4">
+            <h1 class="text-success">✓</h1>
+            <h2>Order Placed Successfully!</h2>
+            <p class="text-muted">
+                Thank you for shopping with Urban Store.
+                Your order has been received.
+            </p>
+        </div>
+
+        <hr>
+
+        <h5>Order Details</h5>
+
+        <p>
+            <strong>Order Reference:</strong>
+            {{ order.ref_code }}
+        </p>
+
+        <p>
+            <strong>Order Date:</strong>
+            {{ order.ordered_date }}
+        </p>
+
+        <hr>
+
+        <h5>Products Ordered</h5>
+
+        {% for order_item in order.items.all %}
+            <div class="d-flex justify-content-between mb-3">
+                <span>
+                    {{ order_item.item.title }}
+                    × {{ order_item.quantity }}
+                </span>
+            </div>
+        {% endfor %}
+
+        <hr>
+
+        <h5>Delivery Address</h5>
+
+        <p>
+            {{ order.billing_address.full_name }}<br>
+            {{ order.billing_address.phone_number }}<br>
+            {{ order.billing_address.street_address }}<br>
+
+            {% if order.billing_address.apartment_address %}
+                {{ order.billing_address.apartment_address }}<br>
+            {% endif %}
+
+            {{ order.billing_address.city }}<br>
+            {{ order.billing_address.country }}<br>
+            {{ order.billing_address.zip }}
+        </p>
+
+        <hr>
+
+        <a href="{% url 'core:home' %}"
+           class="btn btn-dark mt-3">
+            Continue Shopping
+        </a>
+
+        <a href="{% url 'core:my-orders' %}"
+           class="btn btn-outline-dark mt-3">
+            View My Orders
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

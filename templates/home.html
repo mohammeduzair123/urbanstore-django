@@ -1,0 +1,121 @@
+
+{% extends "base.html" %}
+
+{% block title %}Home | Urban Store{% endblock %}
+
+{% block content %}
+
+<section class="container py-5">
+
+    <div class="mb-4">
+        <h1 class="fw-bold">Welcome to Urban Store</h1>
+        <p class="text-muted">
+            Discover our latest collection.
+        </p>
+    </div>
+
+    <div class="row">
+
+        {% for item in items %}
+
+        <div class="col-md-3 mb-4">
+
+            <div class="card h-100 shadow-sm">
+
+                {% if item.image %}
+                <img src="{{ item.image.url }}"
+                     class="card-img-top"
+                     alt="{{ item.title }}"
+                     style="height: 220px; object-fit: cover;">
+                {% endif %}
+
+                <div class="card-body">
+
+                    <h5 class="card-title">
+                        {{ item.title }}
+                    </h5>
+
+                    <p class="card-text">
+                        {{ item.description|truncatewords:15 }}
+                    </p>
+
+                    <p class="fw-bold">
+                        {% if item.discount_price %}
+                            ${{ item.discount_price }}
+                            <del class="text-muted small">
+                                ${{ item.price }}
+                            </del>
+                        {% else %}
+                            ${{ item.price }}
+                        {% endif %}
+                    </p>
+
+                    <a href="{{ item.get_absolute_url }}"
+                       class="btn btn-primary">
+                        View Product
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="col-12 text-center py-5">
+            <h4>No products found.</h4>
+            <p class="text-muted">
+                Try another category or search term.
+            </p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <!-- Pagination -->
+    {% if is_paginated %}
+
+    <nav aria-label="Product pagination"
+         class="mt-4">
+
+        <ul class="pagination justify-content-center">
+
+            {% if page_obj.has_previous %}
+            <li class="page-item">
+                <a class="page-link"
+                   href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ page_obj.previous_page_number }}">
+                    Previous
+                </a>
+            </li>
+            {% endif %}
+
+            {% for num in paginator.page_range %}
+
+            <li class="page-item {% if page_obj.number == num %}active{% endif %}">
+                <a class="page-link"
+                   href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ num }}">
+                    {{ num }}
+                </a>
+            </li>
+
+            {% endfor %}
+
+            {% if page_obj.has_next %}
+            <li class="page-item">
+                <a class="page-link"
+                   href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ page_obj.next_page_number }}">
+                    Next
+                </a>
+            </li>
+            {% endif %}
+
+        </ul>
+
+    </nav>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

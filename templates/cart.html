@@ -1,0 +1,470 @@
+
+{% extends "base.html" %}
+
+{% block title %}My Shopping Cart | Urban Store{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <!-- Page Heading -->
+    <div class="mb-4">
+        <h1 class="fw-bold">My Shopping Cart</h1>
+        <p class="text-muted">
+            Review your selected products before checkout.
+        </p>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="cart-toast" class="cart-toast" role="status">
+        <i class="bi bi-check-circle-fill"></i>
+        <span id="cart-toast-message"></span>
+        <button type="button" id="close-cart-toast"
+                aria-label="Close notification">
+            &times;
+        </button>
+    </div>
+
+    <!-- Cart Layout -->
+    <div id="cart-layout"
+         class="row g-4"
+         {% if not order_items %}style="display:none;"{% endif %}>
+
+        <!-- Cart Products -->
+        <div class="col-lg-8" id="cart-products">
+
+            {% for order_item in order_items %}
+
+            <div class="card border-0 shadow-sm mb-3 cart-product-card"
+                 id="cart-item-{{ order_item.item.slug }}"
+                 data-cart-row="{{ order_item.item.slug }}">
+
+                <div class="card-body">
+                    <div class="row align-items-center g-3">
+
+                        <!-- Product Image -->
+                        <div class="col-4 col-md-3">
+                            {% if order_item.item.image %}
+                            <img
+                                src="{{ order_item.item.image.url }}"
+                                class="img-fluid rounded cart-product-image"
+                                alt="{{ order_item.item.title }}"
+                            >
+                            {% endif %}
+                        </div>
+
+                        <!-- Product Information -->
+                        <div class="col-8 col-md-9">
+
+                            <h5 class="fw-bold mb-2">
+                                {{ order_item.item.title }}
+                            </h5>
+
+                            <!-- Price -->
+                            <p class="text-muted mb-2">
+                                {% if order_item.item.discount_price %}
+                                    ${{ order_item.item.discount_price }}
+                                {% else %}
+                                    ${{ order_item.item.price }}
+                                {% endif %}
+                                <small>/ item</small>
+                            </p>
+
+                            <!-- Quantity Controls -->
+                            <div class="d-flex align-items-center gap-3 mb-3">
+
+                                <form method="POST"
+                                      class="cart-action-form"
+                                      action="{% url 'core:update-cart-quantity' order_item.item.slug 'decrease' %}">
+                                    {% csrf_token %}
+
+                                    <button type="submit"
+                                            class="btn btn-outline-dark quantity-btn"
+                                            aria-label="Decrease quantity">
+                                        −
+                                    </button>
+                                </form>
+
+                                <span class="fw-bold quantity-value"
+                                      data-quantity>
+                                    {{ order_item.quantity }}
+                                </span>
+
+                                <form method="POST"
+                                      class="cart-action-form"
+                                      action="{% url 'core:update-cart-quantity' order_item.item.slug 'increase' %}">
+                                    {% csrf_token %}
+
+                                    <button type="submit"
+                                            class="btn btn-dark quantity-btn"
+                                            aria-label="Increase quantity">
+                                        +
+                                    </button>
+                                </form>
+
+                            </div>
+
+                            <!-- Individual Total -->
+                            <p class="fw-bold mb-3">
+                                Total:
+                                $<span data-item-total>
+                                    {{ order_item.get_final_price|floatformat:2 }}
+                                </span>
+                            </p>
+
+                            <!-- Remove Product -->
+                            <form method="POST"
+                                  class="cart-action-form"
+                                  action="{% url 'core:remove-from-cart' order_item.item.slug %}">
+                                {% csrf_token %}
+
+                                <button type="submit"
+                                        class="btn btn-outline-danger btn-sm">
+                                    Remove
+                                </button>
+                            </form>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        <!-- Order Summary -->
+        <div class="col-lg-4" id="cart-summary-column">
+
+            <div class="card border-0 shadow-sm cart-summary">
+                <div class="card-body p-4">
+
+                    <h4 class="fw-bold mb-4">
+                        Order Summary
+                    </h4>
+
+                    <div class="d-flex justify-content-between mb-3">
+                        <span>Products</span>
+                        <span id="cart-product-count">
+                            {{ order_items|length }}
+                        </span>
+                    </div>
+
+                    <hr>
+
+                    <div class="d-flex justify-content-between mb-4">
+                        <strong>Subtotal</strong>
+                        <strong>
+                            $<span id="cart-subtotal">
+                                {{ order.get_total|default:0|floatformat:2 }}
+                            </span>
+                        </strong>
+                    </div>
+
+                    <a href="{% url 'core:home' %}"
+                       class="btn btn-outline-dark w-100 mb-3">
+                        Continue Shopping
+                    </a>
+
+                    <a href="{% url 'core:checkout' %}"
+                       class="btn btn-dark w-100">
+                        Proceed to Checkout
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Empty Cart -->
+    <div id="empty-cart-state"
+         class="text-center py-5"
+         {% if order_items %}style="display:none;"{% endif %}>
+
+        <i class="bi bi-cart-x display-1 text-muted"></i>
+
+        <h3 class="mt-3">Your cart is empty</h3>
+
+        <p class="text-muted">
+            You haven't added any products yet.
+        </p>
+
+        <a href="{% url 'core:home' %}"
+           class="btn btn-dark mt-3">
+            Explore Products
+        </a>
+
+    </div>
+
+</div>
+
+<style>
+
+/* Product Cards */
+.cart-product-card {
+    border-radius: 16px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cart-product-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.07) !important;
+}
+
+.cart-product-image {
+    width: 100%;
+    height: 130px;
+    object-fit: cover;
+}
+
+/* Quantity Buttons */
+.quantity-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.quantity-btn:hover {
+    transform: scale(1.05);
+}
+
+.quantity-value {
+    min-width: 20px;
+    text-align: center;
+}
+
+/* Summary Card */
+.cart-summary {
+    border-radius: 16px;
+    position: sticky;
+    top: 110px;
+}
+
+/* Toast Notification */
+.cart-toast {
+    position: fixed;
+    top: 100px;
+    right: 25px;
+    z-index: 99999;
+    min-width: 280px;
+    max-width: 380px;
+    padding: 15px 20px;
+    border-radius: 10px;
+    background: #198754;
+    color: white;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-12px);
+    transition: all 0.25s ease;
+}
+
+.cart-toast.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.cart-toast.error {
+    background: #dc3545;
+}
+
+.cart-toast i {
+    font-size: 19px;
+}
+
+.cart-toast button {
+    margin-left: auto;
+    border: none;
+    background: transparent;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    line-height: 1;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .cart-product-image {
+        height: 105px;
+    }
+
+    .cart-summary {
+        position: static;
+    }
+
+    .cart-toast {
+        top: 15px;
+        right: 12px;
+        left: 12px;
+        max-width: none;
+        min-width: 0;
+    }
+}
+
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const toast = document.getElementById("cart-toast");
+    const toastMessage = document.getElementById("cart-toast-message");
+    const closeToast = document.getElementById("close-cart-toast");
+
+    const cartLayout = document.getElementById("cart-layout");
+    const emptyCart = document.getElementById("empty-cart-state");
+
+    let toastTimer;
+
+    // Show notification without page refresh
+    function showToast(message, isError = false) {
+
+        toastMessage.textContent = message;
+
+        toast.classList.toggle("error", isError);
+
+        const icon = toast.querySelector("i");
+
+        icon.className = isError
+            ? "bi bi-exclamation-circle-fill"
+            : "bi bi-check-circle-fill";
+
+        toast.classList.add("show");
+
+        clearTimeout(toastTimer);
+
+        toastTimer = setTimeout(function () {
+            toast.classList.remove("show");
+        }, 2500);
+    }
+
+    closeToast.addEventListener("click", function () {
+        toast.classList.remove("show");
+        clearTimeout(toastTimer);
+    });
+
+    // Update navigation cart counter if available
+    function updateNavigationCartCount(count) {
+
+        const cartCount = document.getElementById("cart-count");
+
+        if (cartCount) {
+            cartCount.textContent = count;
+        }
+    }
+
+    // Handle all cart forms using AJAX
+    document.addEventListener("submit", async function (event) {
+
+        const form = event.target.closest(".cart-action-form");
+
+        if (!form) return;
+
+        event.preventDefault();
+
+        const button = form.querySelector('button[type="submit"]');
+
+        if (button.disabled) return;
+
+        const originalContent = button.innerHTML;
+
+        button.disabled = true;
+        button.style.opacity = "0.6";
+
+        try {
+
+            const response = await fetch(form.action, {
+                method: "POST",
+                headers: {
+                    "X-Requested-With": "XMLHttpRequest",
+                    "X-CSRFToken": form.querySelector(
+                        '[name="csrfmiddlewaretoken"]'
+                    ).value
+                },
+                body: new FormData(form),
+                credentials: "same-origin"
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(
+                    data.message || "Unable to update your cart."
+                );
+            }
+
+            // Find the corresponding product card
+            const row = form.closest("[data-cart-row]");
+
+            // Remove product if requested or quantity reaches zero
+            if (data.item_removed && row) {
+                row.remove();
+            }
+
+            // Update quantity and individual product total
+            else if (row) {
+
+                const quantity = row.querySelector("[data-quantity]");
+                const itemTotal = row.querySelector("[data-item-total]");
+
+                if (quantity) {
+                    quantity.textContent = data.quantity;
+                }
+
+                if (itemTotal) {
+                    itemTotal.textContent = data.item_total;
+                }
+            }
+
+            // Update order summary
+            document.getElementById(
+                "cart-product-count"
+            ).textContent = data.product_count;
+
+            document.getElementById(
+                "cart-subtotal"
+            ).textContent = data.subtotal;
+
+            // Update navigation cart count
+            updateNavigationCartCount(data.cart_count);
+
+            // Show empty cart if the last item was removed
+            if (data.cart_empty) {
+                cartLayout.style.display = "none";
+                emptyCart.style.display = "block";
+            }
+
+            // Show success notification
+            showToast(data.message);
+
+        } catch (error) {
+
+            showToast(error.message, true);
+
+        } finally {
+
+            button.disabled = false;
+            button.style.opacity = "1";
+            button.innerHTML = originalContent;
+
+        }
+
+    });
+
+});
+</script>
+
+{% endblock %}
