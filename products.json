@@ -1,0 +1,212 @@
+[
+{
+  "model": "core.item",
+  "pk": 1,
+  "fields": {
+    "title": "Casual Shirt",
+    "price": "50.00",
+    "discount_price": "40.00",
+    "category": "S",
+    "label": "P",
+    "slug": "casual-shirt",
+    "description": "Comfortable casual shirt",
+    "image": "products/shirt_men.jpg"
+  }
+},
+{
+  "model": "core.item",
+  "pk": 2,
+  "fields": {
+    "title": "Sports T-Shirt",
+    "price": "75.00",
+    "discount_price": "60.00",
+    "category": "SW",
+    "label": "S",
+    "slug": "sports-t-shirt",
+    "description": "Lightweight sports t-shirt",
+    "image": "products/sportswear_men.jpg"
+  }
+},
+{
+  "model": "core.item",
+  "pk": 3,
+  "fields": {
+    "title": "Winter Jacket",
+    "price": "150.00",
+    "discount_price": "120.00",
+    "category": "OW",
+    "label": "P",
+    "slug": "winter-jacket",
+    "description": "Winter Jacket men",
+    "image": "products/winter_jacket_men.jpg"
+  }
+},
+{
+  "model": "core.item",
+  "pk": 4,
+  "fields": {
+    "title": "Classic White Shirt",
+    "price": "29.99",
+    "discount_price": "24.99",
+    "category": "S",
+    "label": "P",
+    "slug": "classic-white-shirt",
+    "description": "Classic White Shirt: made from quality materials, built for everyday comfort and durability. Machine washable and available in multiple sizes.",
+    "image": "products/Classic_White_Shirt.jpg"
+  }
+},
+{
+  "model": "core.item",
+  "pk": 5,
+  "fields": {
+    "title": "Slim Fit Oxford Shirt",
+    "price": "39.99",
+    "discount_price": null,
+    "category": "S",
+    "label": "S",
+    "slug": "slim-fit-oxford-shirt",
+    "description": "Slim Fit Oxford Shirt: made from quality materials, built for everyday comfort and durability. Machine washable and available in multiple sizes.",
+    "image": "products/Slim_Fit_Oxford_Shirt.webp"
+  }
+},
+{
+  "model": "core.item",
+  "pk": 6,
+  "fields": {
+    "title": "Striped Casual Shirt",
+    "price": "34.50",
+    "discount_price": "27.50",
+    "category": "S",
+    "label": "D",
+    "slug": "striped-casual-shirt",
+    "description": "Striped Casual Shirt: made from quality materials, built for everyday comfort and durability. Machine washable and available in multiple sizes.",
+    "image": "products/Striped_Casual_Shirt.jpg"
+  }
+},
+{
+  "model": "core.item",
+  "pk": 7,
+  "fields": {
+    "title": "Linen Summer Shirt",
+    "price": "44.00",
+    "discount_price": null,
+    "category": "S",
+    "label": "P",
+    "slug": "linen-summer-shirt",
+    "description": "Linen Summer Shirt: made from quality materials, built for everyday comfort and durability. Machine washable and available in multiple sizes.",
+    "image": "products/Linen_Summer_Shirt.jpg"
+  }
+},
+{
+  "model": "core.item",
+  "pk": 8,
+  "fields": {
+    "title": "Performance Running Tee",
+    "price": "24.99",
+    "discount_price": "19.99",
+    "category": "SW",
+    "label": "D",
+    "slug": "performance-running-tee",
+    "description": "Performance Running Tee: made from quality materials, built for everyday comfort and durability. Machine washable and available in multiple sizes.",
+    "image": "products/Performance_Running_Tee.avif"
+  }
+},
+{
+  "model": "core.item",
+  "pk": 9,
+  "fields": {
+    "title": "Training Shorts",
+    "price": "27.00",
+    "discount_price": null,
+    "category": "SW",
+    "label": "S",
+    "slug": "training-shorts",
+    "description": "Training Shorts: made from quality materials, built for everyday comfort and durability. Machine washable and available in multiple sizes.",
+    "image": "products/Training_Shorts.avif"
+  }
+},
+{
+  "model": "core.item",
+  "pk": 10,
+  "fields": {
+    "title": "Yoga Leggings",
+    "price": "35.00",
+    "discount_price": "29.00",
+    "category": "SW",
+    "label": "P",
+    "slug": "yoga-leggings",
+    "description": "Yoga Leggings: made from quality materials, built for everyday comfort and durability. Machine washable and available in multiple sizes.",
+    "image": "products/Yoga_Leggings.jpg"
+  }
+},
+{
+  "model": "core.item",
+  "pk": 11,
+  "fields": {
+    "title": "Dry-Fit Hoodie",
+    "price": "49.99",
+    "discount_price": null,
+    "category": "SW",
+    "label": "S",
+    "slug": "dry-fit-hoodie",
+    "description": "Dry-Fit Hoodie: made from quality materials, built for everyday comfort and durability. Machine washable and available in multiple sizes.",
+    "image": "products/Dry-Fit_Hoodie.jpg"
+  }
+},
+{
+  "model": "core.item",
+  "pk": 12,
+  "fields": {
+    "title": "Waterproof Rain Jacket",
+    "price": "89.99",
+    "discount_price": "74.99",
+    "category": "OW",
+    "label": "D",
+    "slug": "waterproof-rain-jacket",
+    "description": "Waterproof Rain Jacket: made from quality materials, built for everyday comfort and durability. Machine washable and available in multiple sizes.",
+    "image": "products/Waterproof_Rain_Jacket.avif"
+  }
+},
+{
+  "model": "core.item",
+  "pk": 13,
+  "fields": {
+    "title": "Wool Winter Coat",
+    "price": "129.00",
+    "discount_price": null,
+    "category": "OW",
+    "label": "P",
+    "slug": "wool-winter-coat",
+    "description": "Wool Winter Coat: made from quality materials, built for everyday comfort and durability. Machine washable and available in multiple sizes.",
+    "image": "products/Wool_Winter_Coat.avif"
+  }
+},
+{
+  "model": "core.item",
+  "pk": 14,
+  "fields": {
+    "title": "Light Bomber Jacket",
+    "price": "79.50",
+    "discount_price": "64.50",
+    "category": "OW",
+    "label": "S",
+    "slug": "light-bomber-jacket",
+    "description": "Light Bomber Jacket: made from quality materials, built for everyday comfort and durability. Machine washable and available in multiple sizes.",
+    "image": "products/light_bomber_jacket.webp"
+  }
+},
+{
+  "model": "core.item",
+  "pk": 15,
+  "fields": {
+    "title": "Quilted Puffer Vest",
+    "price": "59.00",
+    "discount_price": null,
+    "category": "OW",
+    "label": "P",
+    "slug": "quilted-puffer-vest",
+    "description": "Quilted Puffer Vest: made from quality materials, built for everyday comfort and durability. Machine washable and available in multiple sizes.",
+    "image": "products/puffer_jacket.jpg"
+  }
+}
+]
