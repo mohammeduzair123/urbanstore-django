@@ -221,7 +221,10 @@ USE_TZ = True
 STATIC_URL = "/static/"
 
 STATICFILES_DIRS = [
-    BASE_DIR / "static_in_env"
+    BASE_DIR / "static_in_env",
+    # The product photos are committed demo assets. Collect them with
+    # static files so the read-only demo can serve them on Render.
+    ("media", BASE_DIR / "media_root"),
 ]
 
 STATIC_ROOT = BASE_DIR / "static_root"
@@ -235,7 +238,7 @@ STORAGES = {
     },
 }
 
-MEDIA_URL = "/media/"
+MEDIA_URL = f"{STATIC_URL}media/"
 
 MEDIA_ROOT = BASE_DIR / "media_root"
 

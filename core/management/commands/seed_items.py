@@ -1,12 +1,8 @@
 
 from decimal import Decimal
-from io import BytesIO
 
-from django.core.files.base import ContentFile
 from django.core.management.base import BaseCommand
 from django.utils.text import slugify
-
-from PIL import Image, ImageDraw, ImageFont
 
 from core.models import Item
 
@@ -32,61 +28,9 @@ PRODUCTS = [
 ]
 
 
-CATEGORY_COLORS = {
-    "S": (52, 152, 219),
-    "SW": (39, 174, 96),
-    "OW": (142, 68, 173),
-}
-
-
-def make_placeholder(title, color, size=600):
-
-    image = Image.new("RGB", (size, size), color)
-    draw = ImageDraw.Draw(image)
-
-    font = ImageFont.load_default(size=38)
-
-    # Word wrapping
-    words = title.split()
-    lines = []
-    line = ""
-
-    for word in words:
-        trial = f"{line} {word}".strip()
-
-        if draw.textlength(trial, font=font) > size - 80 and line:
-            lines.append(line)
-            line = word
-        else:
-            line = trial
-
-    lines.append(line)
-
-    line_height = 50
-    y = (size - line_height * len(lines)) // 2
-
-    for text in lines:
-        width = draw.textlength(text, font=font)
-
-        draw.text(
-            ((size - width) / 2, y),
-            text,
-            fill="white",
-            font=font
-        )
-
-        y += line_height
-
-    buffer = BytesIO()
-
-    image.save(buffer, format="JPEG", quality=85)
-
-    return ContentFile(buffer.getvalue())
-
-
 class Command(BaseCommand):
 
-    help = "Create demo products with generated placeholder images."
+    help = "Create demo products using the committed product photos."
 
     def handle(self, *args, **options):
 
@@ -116,14 +60,10 @@ class Command(BaseCommand):
                 ),
             )
 
-            item.image.save(
-                f"{slug}.jpg",
-                make_placeholder(
-                    title,
-                    CATEGORY_COLORS[category]
-                ),
-                save=False
-            )
+            # Each slug has a matching committed file in media_root/products.
+            # Referencing it directly keeps Render's ephemeral demo file system
+            # from generating duplicate uploads on every service restart.
+            item.image = f"products/{slug}.jpg"
 
             item.save()
 
