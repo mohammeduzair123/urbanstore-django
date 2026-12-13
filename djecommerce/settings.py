@@ -14,6 +14,23 @@ DEBUG = os.environ.get(
     "DJANGO_DEBUG", "True"
 ).strip().lower() in ("true", "1", "yes")
 
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "handlers": {
+        "console": {
+            "class": "logging.StreamHandler",
+        },
+    },
+    "loggers": {
+        "django.request": {
+            "handlers": ["console"],
+            "level": "ERROR",
+            "propagate": False,
+        },
+    },
+}
+
 SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY")
 
 if not SECRET_KEY:
@@ -318,3 +335,4 @@ STRIPE_PUBLIC_KEY = os.environ.get(
 STRIPE_SECRET_KEY = os.environ.get(
     "STRIPE_SECRET_KEY", ""
 )
+
