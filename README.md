@@ -1,5 +1,7 @@
 # UrbanStore Django demo
 
+**Live demo:** [urbanstore-demo.onrender.com](https://urbanstore-demo.onrender.com)
+
 UrbanStore is a Django e-commerce project with product browsing, search and category filters, accounts, shopping carts, order history, and a cash-on-delivery demonstration checkout.
 
 ## Run locally
